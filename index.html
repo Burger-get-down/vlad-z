@@ -1,563 +1,805 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="chatbot/chatbot.css">
-    <title>Vlad-zakaz</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стоп-Миф — памятка по безопасному отношению к здоровью и лекарствам</title>
+  <style>
+    :root {
+      --primary: #0b6e99;
+      --primary-dark: #084c6b;
+      --accent: #14b8a6;
+      --accent-soft: #e0f2f1;
+      --bg: #f4f8fb;
+      --card: #ffffff;
+      --text: #1e2a32;
+      --muted: #5b6b76;
+      --danger: #c0392b;
+      --radius: 16px;
+      --shadow: 0 8px 30px rgba(11, 110, 153, 0.10);
+      --font: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--accent) 100%);
+      color: #fff;
+      padding: 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .logo .badge {
+      background: #fff;
+      color: var(--primary-dark);
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      list-style: none;
+    }
+
+    nav a {
+      color: #e6f7ff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 20px;
+      transition: background 0.2s, color 0.2s;
+      display: inline-block;
+    }
+
+    nav a:hover, nav a:focus {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 56px 20px 40px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.9rem);
+      line-height: 1.2;
+      color: var(--primary-dark);
+      margin-bottom: 18px;
+    }
+
+    .hero .idea {
+      background: var(--card);
+      border-left: 6px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      max-width: 860px;
+      margin: 0 auto 26px;
+      padding: 22px 26px;
+      text-align: left;
+      font-size: 1.02rem;
+      color: var(--muted);
+    }
+
+    .hero .idea strong { color: var(--primary-dark); }
+
+    .hero .note {
+      max-width: 860px;
+      margin: 0 auto;
+      font-size: 0.92rem;
+      color: var(--muted);
+      background: #eef6fa;
+      border: 1px dashed #b8d8e8;
+      border-radius: 12px;
+      padding: 14px 20px;
+      text-align: left;
+    }
+
+    /* ---------- Sections ---------- */
+    main { max-width: 1200px; margin: 0 auto; padding: 0 20px 60px; }
+
+    section { margin-bottom: 60px; scroll-margin-top: 90px; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .section-title .num {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border-radius: 14px;
+      min-width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 14px rgba(11,110,153,0.35);
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+      color: var(--primary-dark);
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 900px;
+      margin-bottom: 24px;
+      font-size: 1.02rem;
+    }
+
+    /* ---------- Myth cards / accordions ---------- */
+    .myths { display: grid; gap: 14px; }
+
+    details.myth {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #e3edf3;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    details.myth[open] { border-color: var(--accent); }
+
+    details.myth summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 18px 22px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background 0.2s;
+    }
+
+    details.myth summary::-webkit-details-marker { display: none; }
+
+    details.myth summary:hover { background: #f2fafc; }
+
+    details.myth summary .tag {
+      background: #fdecea;
+      color: var(--danger);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      flex-shrink: 0;
+    }
+
+    details.myth summary .arrow {
+      margin-left: auto;
+      transition: transform 0.25s;
+      color: var(--accent);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    details.myth[open] summary .arrow { transform: rotate(90deg); }
+
+    .myth-body {
+      padding: 0 22px 20px;
+      border-top: 1px solid #eaf2f6;
+      margin: 0 22px;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .myth-body p { margin: 12px 0; }
+
+    .fact-label {
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .why {
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      color: #0f4c46;
+      margin-top: 8px;
+    }
+
+    /* ---------- Conclusion box ---------- */
+    .conclusion {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-top: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .conclusion h3 { margin-bottom: 8px; font-size: 1.1rem; }
+    .conclusion p { color: #d9f1fb; font-size: 0.98rem; }
+
+    /* ---------- Lists / cards ---------- */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #e3edf3;
+      padding: 22px 24px;
+    }
+
+    .card h3 {
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 .icon { color: var(--accent); font-size: 1.2rem; }
+
+    ul.check, ul.warn, ol.steps { list-style: none; }
+
+    ul.check li, ul.warn li, ol.steps li {
+      position: relative;
+      padding-left: 30px;
+      margin-bottom: 10px;
+      font-size: 0.96rem;
+    }
+
+    ul.check li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 20px;
+      height: 20px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    ul.warn li::before {
+      content: '!';
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 20px;
+      height: 20px;
+      background: #fdecea;
+      color: var(--danger);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    ol.steps { counter-reset: step; }
+    ol.steps li { padding-left: 38px; }
+    ol.steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 26px;
+      height: 26px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .danger-note {
+      background: #fff5f3;
+      border: 1px solid #f3c6bd;
+      border-left: 6px solid var(--danger);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 20px;
+      font-size: 0.95rem;
+      color: #7a2a20;
+    }
+
+    /* ---------- Survey block ---------- */
+    .survey-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #e3edf3;
+      padding: 26px 28px;
+      text-align: center;
+    }
+
+    .survey-card .stat {
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.1;
+    }
+
+    .survey-card .stat-label { color: var(--muted); margin-bottom: 18px; }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 30px;
+      box-shadow: 0 6px 20px rgba(11,110,153,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover, .btn:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(11,110,153,0.45);
+    }
+
+    /* ---------- Check source ---------- */
+    .check-grid { display: grid; gap: 14px; }
+
+    .check-item {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid #e3edf3;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .check-item .ci-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .check-item h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .check-item p { font-size: 0.94rem; color: var(--muted); }
+
+    .sources-list { display: grid; gap: 12px; }
+
+    .source {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid #e3edf3;
+      padding: 16px 20px;
+    }
+
+    .source a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .source a:hover { text-decoration: underline; }
+    .source p { font-size: 0.93rem; color: var(--muted); margin-top: 4px; }
+
+    /* ---------- Footer / warning ---------- */
+    .disclaimer {
+      background: #1e2a32;
+      color: #cfdbe3;
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-top: 20px;
+    }
+
+    .disclaimer strong { color: #fff; }
+
+    footer {
+      text-align: center;
+      padding: 26px 20px 40px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 720px) {
+      .header-inner { justify-content: center; text-align: center; }
+      nav ul { justify-content: center; }
+      .hero { padding-top: 36px; }
+      .check-item { flex-direction: row; }
+    }
+  </style>
 </head>
 <body>
-    <header>
-      <div class="container-het">
-        <nav class= "header-menu">
-            
-            <button id="themeToggle" class="dark-mode-btn">
-                <img class="dark-mode-btn-icon" src="./img/sun.svg" alt="Light mode" width="22px">
-                <img class="dark-mode-btn-icon" src="./img/moon.svg" alt="Light mode" width="22px">
-                    
-            </button>
-            <div class="menu-toggle" id="mobile-menu">
 
-
-              <span class="bar"></span>
-              <span class="bar"></span>
-              <span class="bar"></span>
-            </div>  
-
-            <ul class= "header-menu-list">
-            
-                    <a class = "header-menu-l" href="#catalog">Каталог</a>
-                
-                
-                    <a class = "header-menu-l" href="/">О нас</a>
-                
-              
-                    <a class = "header-menu-l" href="#foot">Контакты</a>
-              
-                
-                    <a class = "header-menu-l" href="/">Доставка</a>
-
-              
-                
-            </ul>
-        </nav>
-        <!-- <div class="menu">
-            <ul>
-                <li><a href="#furniture">Каталог продукции</a></li>
-                <li><a href="#skaz">О нас</a></li>
-                <li><a href="#foot">Контакты</a></li>
-            </ul>
-        </div> -->
-        <div class="navigation">
-            <ul>
-            <li>Звоните: +7 920 050 05 10</li>
-            <li>Пишите: infogbii@yandex.ru</li>
-            </ul>
-            <div class="icon-navigation">
-            <a href="https://t.me/MrHolod123"><img src="./img/tg.svg" alt="" width="40px"></a>
-            <a href="https://wa.me/qr/EVBKEQ7R4GWJH1"><img src="./img/whats.svg" alt="" width="40px"></a>
-            </div>
-            <p>пн-пт: 9:00-18:00</p>
-        </div>
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="badge">!</span> СТОП-МИФ
       </div>
-      <div class="logoi">
-        <img src="./img/Group.png" alt="" class="logo" id="logo">
-      </div>
-    <div class="sours">
+      <nav aria-label="Навигация по разделам">
         <ul>
-
-            <li><a href="https://t.me/MrHolod123">Оформить заказ</a></li>
-            <li><a href="">Доставка</a></li>
+          <li><a href="#myths">1. Мифы</a></li>
+          <li><a href="#self-medication">2. Самолечение</a></li>
+          <li><a href="#survey">3. Опрос</a></li>
+          <li><a href="#check-source">4. Проверь источник</a></li>
+          <li><a href="#tips">5. Советы</a></li>
+          <li><a href="#sources">6. Источники</a></li>
         </ul>
+      </nav>
     </div>
-    <hr width="640px" class="hr">
-    </header>
-    <section class="container">     
-        <h1 class="catalog" id="catalog">Каталог</h1>
-        <div class="card_container">
-            <article>
-                <div class="card_product">
-                    <img src="./img/cond1.png" alt="" class="card_img" width="500px">
+  </header>
 
-                    <div>
-                         <h3 class="card_name">Сплит-система Energolux DAVOS SAS09R1-AI/SAU09R1-AI</h3>
-                         <span class="card_price">50 600 ₽</span>
-                    </div>
-                </div>
-                <div class="modal">
-                    <div class="modal_card">
-                        <img src="./img/close-large-fill.svg" alt="" class="modal_close">
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <h1>Памятка по безопасному отношению<br>к здоровью и лекарствам</h1>
+    <div class="idea">
+      <strong>Главная идея проекта:</strong> не ставить диагнозы по интернету и не подбирать
+      лечение самостоятельно, а проверять медицинскую информацию и своевременно обращаться
+      за профессиональной помощью.
+    </div>
+    <p class="note">
+      Материалы рассчитаны на широкую аудиторию: без перегрузки медицинскими терминами,
+      но с объяснением причин и возможных рисков. Для публикаций о конкретных препаратах
+      дополнительно сверяйте актуальную инструкцию и клинические рекомендации.
+    </p>
+  </div>
 
-                        <div class="modal_card-wrapper">
-                            <div class="slider middle">
-                                <div class="slides">
-                                    <input type="radio" name="r" id="r1">
-                                    <input type="radio" name="r" id="r2">
-                                    <input type="radio" name="r" id="r3">
-                                    <input type="radio" name="r" id="r4">
-                        
-                                    <div class="slide s1"><img src="./img/cond1.png" alt=""></div>
-                                    <div class="slide"><img src="./img/cond2.png" alt=""></div>
-                                    <div class="slide"><img src="./img/cond3.png" alt=""></div>
-                                    <div class="slide"><img src="./img/pult1.png" alt=""></div>
-                                </div>
-                        
-                                <div class="navigation-top">
-                                    <label for="r1" class="bar"></label>
-                                    <label for="r2" class="bar"></label>
-                                    <label for="r3" class="bar"></label>
-                                    <label for="r4" class="bar"></label>
-                                    
-                                </div>
-                        
-                            </div>
-                            <div class="modal__wrapper">
-                                <div>
-                                    <h3 class="modal_name"></h3>
-                                    <p class="modal_info">
-                                        Новая инверторная сплит-система от Energolux выполнена в лаконичном классическом дизайне и гармонично 
-                                        впишется в любой интерьер. Широкий спектр полезных функций будет востребован круглый год. Работа на 
-                                        обогрев до -15С наружной температуры пригодится в холодное время года, 5 скоростей вентилятора, включая 
-                                        турборежим, 4D распределение воздушного потока и функция персонального комфорта I Feel обеспечат идеальную 
-                                        прохладу летом. Фильтр холодной катализации с помощью диоксида титана расщепляет загрязнения на простейшие 
-                                        вещества, а встроенный ионизатор воздуха улучшает качество воздуха и устраняет неприятные запахи. 
-                                        Поверхность теплообменников обработана специальным гидрофобным антикоррозийным покрытием Golden Fin, 
-                                        гарантированно обеспечивающим 100% защиту теплообменника от коррозии, увеличивая срок службы в два раза. 
-                                        Низкий уровень шума от 19 дБ(А) не помешает комфортному сну в ночное время.
-                                    </p>
-                                    <span class="modal_price"></span>
-                                </div>
-                                <div class="modal_buttons">
-                                    <a href="https://t.me/MrHolod123" class="modal_btn">Оформить заказ</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
-            <article>
-                <div class="card_product">
-                    <img src="./img/cond4.png" alt="" class="card_img" width="500px">
+  <main>
 
-                    <div>
-                         <h3 class="card_name">Сплит-система DAHACI FreshMe DI07BFM-D/DO07BFM-D</h3>
-                         <span class="card_price">27 700 ₽</span>
-                    </div>
-                </div>
-                <div class="modal">
-                    <div class="modal_card">
-                        <img src="./img/close-large-fill.svg" alt="" class="modal_close">
+    <!-- ================= 1. МИФЫ ================= -->
+    <section id="myths">
+      <div class="section-title">
+        <span class="num">1</span>
+        <h2>Разоблачение мифов</h2>
+      </div>
+      <p class="lead">
+        Медицинский миф — распространённое утверждение о здоровье, которое не подтверждается
+        надёжными научными данными или искажает медицинские факты. Разберём заблуждения,
+        из-за которых люди могут неправильно использовать лекарства.
+      </p>
 
-                        <div class="modal_card-wrapper">
-                            <div class="slider middle">
-                                <div class="slides">
-                                    <input type="radio" name="r" id="r5">
-                                    <input type="radio" name="r" id="r6">
-                                    <input type="radio" name="r" id="r7">
-                                    <input type="radio" name="r" id="r8">
-                        
-                                    <div class="slide s2"><img src="./img/cond4.png" alt=""></div>
-                                    <div class="slide"><img src="./img/cond5.png" alt=""></div>
-                                    <div class="slide"><img src="./img/vent1.png" alt=""></div>
-                                    <div class="slide"><img src="./img/pult2.png" alt=""></div>
-                                </div>
-                        
-                                <div class="navigation-top">
-                                    <label for="r5" class="bar"></label>
-                                    <label for="r6" class="bar"></label>
-                                    <label for="r7" class="bar"></label>
-                                    <label for="r8" class="bar"></label>
-                                    
-                                </div>
-                        
-                            </div>
-                            <div class="modal__wrapper">
-                                <div>
-                                    <h3 class="modal_name"></h3>
-                                    <p class="modal_info">
-                                        Дизайн FreshME:
-Дизайн FreshME является олицетворением идей лёгкости, гармонии и баланса: компактный светлый внутренний блок с плавными линиями дополняет 
-эстетичная вставка бежевого оттенка.
+      <div class="myths">
+        <details class="myth" open>
+          <summary><span class="tag">МИФ 1</span> «Антибиотики помогают при простуде» <span class="arrow">▶</span></summary>
+          <div class="myth-body">
+            <p><span class="fact-label">ФАКТ.</span> Большинство простудных заболеваний вызывают вирусы,
+              а антибиотики действуют на бактерии. При неосложнённой вирусной инфекции они не ускоряют выздоровление.</p>
+            <p class="why"><strong>Почему это важно:</strong> ненужный приём антибиотиков повышает риск побочных реакций
+              и способствует распространению устойчивых бактерий. Антибиотик назначает врач, когда есть основания
+              подозревать или подтверждать бактериальную инфекцию.</p>
+          </div>
+        </details>
 
-Фреон и энергоэффективность:
-Сплит-системы FreshME заправлены передовым экологичным хладагентом R32 и подтвердили высокий класс энергоэффективности A в режимах 
-охлаждения и обогрева (для моделей 9000 BTU — 24000 BTU).
+        <details class="myth">
+          <summary><span class="tag">МИФ 2</span> «Витамин C и иммуностимуляторы гарантированно защищают от простуды» <span class="arrow">▶</span></summary>
+          <div class="myth-body">
+            <p><span class="fact-label">ФАКТ.</span> Ни витамин C, ни безрецептурные средства с обещанием
+              «укрепить иммунитет» не дают гарантированной защиты от ОРВИ.</p>
+            <p class="why"><strong>Почему это важно:</strong> большие дозы витаминов не означают большую пользу
+              и могут быть небезопасны. Добавки применяют при наличии показаний, а не вместо профилактики
+              и медицинской помощи.</p>
+          </div>
+        </details>
 
-Компрессор:
-В каждой модели серии используется роторный компрессор от всемирно известного производителя GMCC.
+        <details class="myth">
+          <summary><span class="tag">МИФ 3</span> «Если нет высокой температуры, это не грипп» <span class="arrow">▶</span></summary>
+          <div class="myth-body">
+            <p><span class="fact-label">ФАКТ.</span> Отсутствие высокой температуры само по себе не исключает
+              грипп или другую инфекцию. Симптомы могут различаться у разных людей.</p>
+            <p class="why"><strong>Почему это важно:</strong> ориентироваться только на температуру нельзя.
+              При выраженном ухудшении самочувствия, затруднённом дыхании, боли в груди, спутанности сознания
+              или других тревожных симптомах нужна медицинская оценка.</p>
+          </div>
+        </details>
 
-Теплообменник:
-Теплообменники наружного и внутреннего блоков FreshME дополнительно защищены специальным антикоррозийным 
-покрытием Golden Fin.
+        <details class="myth">
+          <summary><span class="tag">МИФ 4</span> «Обезболивающее можно принимать каждый день, если что-то болит» <span class="arrow">▶</span></summary>
+          <div class="myth-body">
+            <p><span class="fact-label">ФАКТ.</span> Даже безрецептурные обезболивающие имеют противопоказания,
+              ограничения по длительности применения и риск нежелательных реакций.</p>
+            <p class="why"><strong>Почему это важно:</strong> частый приём может маскировать причину боли
+              и приводить к осложнениям. Если боль повторяется или лекарство требуется регулярно,
+              обратитесь к врачу и уточните безопасную тактику.</p>
+          </div>
+        </details>
 
-В комплекте — эргономичный пульт дистанционного управления RG51.
-                                    </p>
-                                    <span class="modal_price"></span>
-                                </div>
-                                <div class="modal_buttons">
-                                    <a href="https://t.me/MrHolod123" class="modal_btn">Оформить заказ</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
-            <article>
-                <div class="card_product">
-                    <img src="./img/cond6.png" alt="" class="card_img" width="500px">
+        <details class="myth">
+          <summary><span class="tag">МИФ 5</span> «Витамины и БАДы нужны всем» <span class="arrow">▶</span></summary>
+          <div class="myth-body">
+            <p><span class="fact-label">ФАКТ.</span> Биологически активные добавки не заменяют полноценное питание
+              и не нужны каждому человеку. Необходимость отдельных витаминов или минералов зависит от питания,
+              состояния здоровья и подтверждённых показаний.</p>
+            <p class="why"><strong>Почему это важно:</strong> бесконтрольный приём добавок может привести
+              к избытку отдельных веществ и взаимодействию с лекарствами. Обсудите приём
+              с медицинским специалистом.</p>
+          </div>
+        </details>
 
-                    <div>
-                         <h3 class="card_name">Сплит-система MDV CLASSIC INVERTER MDSC-07HRDN8/MDOC-07HDN8</h3>
-                         <span class="card_price">38 600 ₽</span>
-                    </div>
-                </div>
-                <div class="modal">
-                    <div class="modal_card">
-                        <img src="./img/close-large-fill.svg" alt="" class="modal_close">
+        <details class="myth">
+          <summary><span class="tag">МИФ 6</span> «Если симптомы прошли, можно самостоятельно прекратить лечение» <span class="arrow">▶</span></summary>
+          <div class="myth-body">
+            <p><span class="fact-label">ФАКТ.</span> Решение об изменении или прекращении лечения зависит
+              от диагноза и конкретного препарата. Исчезновение симптомов не всегда означает,
+              что лечение можно отменить.</p>
+            <p class="why"><strong>Почему это важно:</strong> самовольное изменение схемы может снизить
+              эффективность терапии или привести к возвращению симптомов. Уточните дальнейшие действия
+              у назначившего лечение специалиста.</p>
+          </div>
+        </details>
 
-                        <div class="modal_card-wrapper">
-                            <div class="slider middle">
-                                <div class="slides">
-                                    <input type="radio" name="r" id="r9">
-                                    <input type="radio" name="r" id="r10">
-                                    <input type="radio" name="r" id="r11">
-                                    <input type="radio" name="r" id="r12">
-                        
-                                    <div class="slide s3"><img src="./img/cond6.png" alt=""></div>
-                                    <div class="slide"><img src="./img/cond7.png" alt=""></div>
-                                    <div class="slide"><img src="./img/vent2.png" alt=""></div>
-                                    <div class="slide"><img src="./img/pult2.png" alt=""></div>
-                                </div>
-                        
-                                <div class="navigation-top">
-                                    <label for="r9" class="bar"></label>
-                                    <label for="r10" class="bar"></label>
-                                    <label for="r11" class="bar"></label>
-                                    <label for="r12" class="bar"></label>
-                                    
-                                </div>
-                        
-                            </div>
-                            <div class="modal__wrapper">
-                                <div>
-                                    <h3 class="modal_name"></h3>
-                                    <p class="modal_info">
-                                        Линейка доступных инверторных сплит-систем MDV, по стоимости сопоставимая с кондиционерами постоянной 
-                                        производительности. Несмотря на то что данная модель считается базовой, в ней есть все необходимое для 
-                                        комфорта и удобства пользователя. Система работает на экологичном фреоне R32 и поддерживает удаленное 
-                                        управление по Wi-Fi сети (опция). Внутренний блок оснащен двойной системой фильтрации: в комплект входит 
-                                        фильтр высокой плотности и фотокаталитический фильтр. Линейка поставляется в комплекте со стильным ИК 
-                                        пультом RG10, поддерживающим функцию Follow me, благодаря которой температура в месте нахождения 
-                                        пользователя точно соответствует заданным параметрам.
+        <details class="myth">
+          <summary><span class="tag">МИФ 7</span> «Лекарство, которое помогло знакомому, подойдёт и мне» <span class="arrow">▶</span></summary>
+          <div class="myth-body">
+            <p><span class="fact-label">ФАКТ.</span> Одинаковые симптомы могут иметь разные причины.
+              Выбор препарата зависит от диагноза, возраста, сопутствующих заболеваний, аллергий
+              и других лекарств.</p>
+            <p class="why"><strong>Почему это важно:</strong> чужой опыт не учитывает индивидуальные
+              противопоказания и возможные взаимодействия. Не принимайте чужие рецептурные препараты
+              и не повторяйте чужую схему лечения.</p>
+          </div>
+        </details>
+      </div>
 
-Режим "Здоровый сон":
-Предусматривает замедление частоты вращения лопастей вентилятора до среднего уровня. Это приводит к тому, что уровень шума, издаваемого 
-
-кондиционером, существенно снижается. Поток воздуха превращается в приятный слабый ветерок.
-
-Функция "Таймер":
-Это функция, которая позволяет настроить прибор под свой распорядок дня. Опция дает возможность активировать режим включения и деактивации 
-устройства без непосредственного участия пользователя. Другими словами — после настройки таймера, кондиционер будет выключаться, когда вас не
- будет дома, и начинать работу незадолго до вашего возвращения по тому времени, которое вы установите. Это позволит экономить электроэнергию и 
- охлаждать или нагревать помещение в нужное время.
-                                    </p>
-                                    <span class="modal_price"></span>
-                                </div>
-                                <div class="modal_buttons">
-                                    <a href="https://t.me/MrHolod123" class="modal_btn">Оформить заказ</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
-            <article>
-                <div class="card_product">
-                    <img src="./img/cond9.png" alt="" class="card_img" width="500px">
-
-                    <div>
-                         <h3 class="card_name">Сплит-система Royal Clima Perfetto DC EU Inverter RCI-PFD30HN/IN/RCI-PFD30HN/OUT</h3>
-                         <span class="card_price">48 290 ₽</span>
-                    </div>
-                </div>
-                <div class="modal">
-                    <div class="modal_card">
-                        <img src="./img/close-large-fill.svg" alt="" class="modal_close">
-
-                        <div class="modal_card-wrapper">
-                            <div class="slider middle">
-                                <div class="slides">
-                                    <input type="radio" name="r" id="r13">
-                                    <input type="radio" name="r" id="r14">
-                                    <input type="radio" name="r" id="r15">
-                                    <input type="radio" name="r" id="r16">
-                        
-                                    <div class="slide s4"><img src="./img/cond9.png" alt=""></div>
-                                    <div class="slide"><img src="./img/vent3.png" alt=""></div>
-                                    <div class="slide"><img src="./img/cond8.png" alt=""></div>
-                                    <div class="slide"><img src="./img/pult4.png" alt=""></div>
-                                </div>
-                        
-                                <div class="navigation-top">
-                                    <label for="r13" class="bar"></label>
-                                    <label for="r14" class="bar"></label>
-                                    <label for="r15" class="bar"></label>
-                                    <label for="r16" class="bar"></label>
-                                    
-                                </div>
-                        
-                            </div>
-                            <div class="modal__wrapper">
-                                <div>
-                                    <h3 class="modal_name"></h3>
-                                    <p class="modal_info">
-                                        Серия PERFETTO DC EU Inverter – ультрасовременные инверторные кондиционеры, с изысканным дизайном. 
-                                        Передняя панель украшена стильными хромированными деталями, делающими внешний вид одновременно уточненным 
-                                        и роскошным.
-
-Энергоэффективность кондиционеров соответствует классу А++ по европейской классификации.
-
-Встроенный Wi-Fi модуль позволяет управлять сплит-системой через мобильное приложение и с помощью голосового помощника Яндекс.Алиса из любой точки 
-земного шара. Кондиционер имеет трехступенчатую систему очистки, состоящую из фильтров Active Carbone, Silver Ion (для моделей с индексами 24, 30 
-
-и 40) и фильтра грубой очистки. Функция равномерного распределения воздушного потока 3D AUTO AIR позволяет управлять горизонтальными и 
-вертикальными жалюзи внутреннего блока с пульта управления.
-                                    </p>
-                                    <span class="modal_price"></span>
-                                </div>
-                                <div class="modal_buttons">
-                                    <a href="https://t.me/MrHolod123" class="modal_btn">Оформить заказ</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
-            <article>
-                <div class="card_product">
-                    <img src="./img/cond17.png" alt="" class="card_img" width="500px">
-
-                    <div>
-                         <h3 class="card_name">Сплит-система MDV CLASSIC INVERTER MDSC-09HRDN8/MDOC-09HDN8</h3>
-                         <span class="card_price">40 900 ₽</span>
-                    </div>
-                </div>
-                <div class="modal">
-                    <div class="modal_card">
-                        <img src="./img/close-large-fill.svg" alt="" class="modal_close">
-
-                        <div class="modal_card-wrapper">
-                            <div class="slider middle">
-                                <div class="slides">
-                                    <input type="radio" name="r" id="r17">
-                                    <input type="radio" name="r" id="r18">
-                                    <input type="radio" name="r" id="r19">
-                                    <input type="radio" name="r" id="r20">
-                        
-                                    <div class="slide s5"><img src="./img/cond17.png" alt=""></div>
-                                    <div class="slide"><img src="./img/cond18.png" alt=""></div>
-                                    <div class="slide"><img src="./img/cond20.png" alt=""></div>
-                                    <div class="slide"><img src="./img/pult8.png" alt=""></div>
-                                </div>
-                        
-                                <div class="navigation-top">
-                                    <label for="r17" class="bar"></label>
-                                    <label for="r18" class="bar"></label>
-                                    <label for="r19" class="bar"></label>
-                                    <label for="r20" class="bar"></label>
-                                    
-                                </div>
-                        
-                            </div>
-                            <div class="modal__wrapper">
-                                <div>
-                                    <h3 class="modal_name"></h3>
-                                    <p class="modal_info">
-                                        Линейка доступных инверторных сплит-систем MDV, по стоимости сопоставимая с кондиционерами постоянной 
-                                        производительности. Несмотря на то что данная модель считается базовой, в ней есть все необходимое для 
-                                        комфорта и удобства пользователя. Система работает на экологичном фреоне R32 и поддерживает удаленное 
-                                        управление по Wi-Fi сети (опция). Внутренний блок оснащен двойной системой фильтрации: в комплект входит 
-                                        фильтр высокой плотности и фотокаталитический фильтр. Линейка поставляется в комплекте со стильным ИК 
-                                        пультом RG10, поддерживающим функцию Follow me, благодаря которой температура в месте нахождения 
-                                        пользователя точно соответствует заданным параметрам.
-
-                                        Режим "Здоровый сон":
-                                        Предусматривает замедление частоты вращения лопастей вентилятора до среднего уровня. Это приводит к 
-                                        тому, что уровень шума, издаваемого кондиционером, существенно снижается. Поток воздуха превращается в 
-                                        приятный слабый ветерок.
-                                        
-                                        Функция "Таймер":
-                                        Это функция, которая позволяет настроить прибор под свой распорядок дня. Опция дает возможность 
-                                        aктивировать режим включения и деактивации устройства без непосредственного участия пользователя. 
-                                        Другими словами — после настройки таймера, кондиционер будет выключаться, когда вас не будет дома, и 
-                                        начинать работу незадолго до вашего возвращения по тому времени, которое вы установите. Это позволит 
-                                        экономить электроэнергию и охлаждать или нагревать помещение в нужное время.
-                                    </p>
-                                    <span class="modal_price"></span>
-                                </div>
-                                <div class="modal_buttons">
-                                   
-                                    <a href="https://t.me/MrHolod123" class="modal_btn">Оформить заказ</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
-            <article>
-                <div class="card_product">
-                    <img src="./img/cond13.png" alt="" class="card_img" width="500px">
-
-                    <div>
-                         <h3 class="card_name">Сплит-система Royal Clima FRESH STANDARD Full DC EU Inverter RCI-RFS28HN + функция Бризер</h3>
-                         <span class="card_price">63 890 ₽</span>
-                    </div>
-                </div>
-                <div class="modal">
-                    <div class="modal_card">
-                        <img src="./img/close-large-fill.svg" alt="" class="modal_close">
-
-                        <div class="modal_card-wrapper">
-                            <div class="slider middle">
-                                <div class="slides">
-                                    <input type="radio" name="r" id="r21">
-                                    <input type="radio" name="r" id="r22">
-                                    <input type="radio" name="r" id="r23">
-                                    <input type="radio" name="r" id="r24">
-                        
-                                    <div class="slide s6"><img src="./img/cond13.png" alt=""></div>
-                                    <div class="slide"><img src="./img/cond14.png" alt=""></div>
-                                    <div class="slide"><img src="./img/cond15.png" alt=""></div>
-                                    <div class="slide"><img src="./img/pult7.png" alt=""></div>
-                                </div>
-                        
-                                <div class="navigation-top">
-                                    <label for="r21" class="bar"></label>
-                                    <label for="r22" class="bar"></label>
-                                    <label for="r23" class="bar"></label>
-                                    <label for="r24" class="bar"></label>
-                                    
-                                </div>
-                        
-                            </div>
-                            <div class="modal__wrapper">
-                                <div>
-                                    <h3 class="modal_name"></h3>
-                                    <p class="modal_info">
-                                        Дышите полной грудью:
-Для комфортного самочувствия, полноценного сна и активности человеку нужен свежий, очищенный воздух.
-Сплит-система ROYAL FRESH STANDART оснащена функцией притока свежего воздуха с улицы в объеме до 60 м3/час, до -15 °С наружного воздуха. 
-Этого достаточно для 2 человек, постоянно находящихся в помещении площадью более 20 м2.
-
-Сочетание функций притока, очистки и циркуляции воздуха при минимальном уровне шума делает сплит-систему ROYAL FRESH STANDART поистине 
-уникальной!
-
-Система очистки поступающего воздуха:
-Свежий, насыщенный кислородом воздух поступает в помещение прямо с улицы.Проходя через высокоэффективный фильтр HEPA класса H11, приточный 
-воздух очищается на 95 % от загрязнений размером от 3 мкм.
-
-Интеллектуальный датчик освещенности:
-Автоматически отключит индикацию и в 2 раза снизит громкость сигналов кондиционера при низком уровне освещения.
-
-Высокоинформативный модуль индикации:
-Меняя цвет, индикатор отображает режимы работы кондиционера ROYAL FRESH STANDARD:
-                                    </p>
-                                    <span class="modal_price"></span>
-                                </div>
-                                <div class="modal_buttons">
-                                    
-                                    <a href="https://t.me/MrHolod123" class="modal_btn">Оформить заказ</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
-           
+      <div class="conclusion">
+        <h3>Главный вывод</h3>
+        <p>Не оценивайте безопасность лекарства по популярности, рекламе или чужому опыту.
+          Проверяйте информацию по официальным инструкциям и медицинским рекомендациям,
+          а лечение согласовывайте со специалистом.</p>
+      </div>
     </section>
 
-    <section class="listen">
-        <div class="section">
-        <h1 id="skaz">О нас</h1>
-        <div class="wrapper">
-          <div class="text">
-            <p>Добро пожаловать на наш сайт! Мы — команда профессионалов, специализирующихся на 
-                установке и обслуживании кондиционеров. Наша цель — обеспечить комфорт и уют в 
-                вашем доме или офисе, предлагая высококачественные решения для климат-контроля. <br>
-                Мы предлагаем широкий спектр услуг: от консультаций по выбору оборудования до 
-                профессиональной установки и последующего обслуживания кондиционеров. Мы работаем только с 
-                проверенными производителями, чтобы вы могли быть 
-                уверены в надежности и долговечности выбранного вами оборудования.
-            <br>
-            Мы гордимся индивидуальным подходом к каждому клиенту. Наша цель — понять ваши потребности и 
-            предложить оптимальное решение, соответствующее вашему бюджету и требованиям. Мы ценим доверие
-             наших клиентов и стремимся к долгосрочным отношениям, основанным на качестве и надежности.
-        </p>             
-          </div>
-          
+    <!-- ================= 2. ОПАСНОЕ САМОЛЕЧЕНИЕ ================= -->
+    <section id="self-medication">
+      <div class="section-title">
+        <span class="num">2</span>
+        <h2>Опасное самолечение</h2>
+      </div>
+      <p class="lead">
+        Самолечение — это самостоятельная постановка диагноза, выбор препарата или изменение
+        назначенной схемы без необходимой консультации медицинского специалиста. Даже привычные
+        лекарства могут причинить вред при неправильном применении.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="icon">⚠</span> Распространённые ошибки</h3>
+          <ul class="warn">
+            <li>Самостоятельный приём антибиотиков при насморке, кашле или боли в горле без оценки причины заболевания.</li>
+            <li>Одновременный приём нескольких средств от простуды с одинаковыми действующими веществами — риск случайного превышения дозы.</li>
+            <li>Увеличение дозировки или частоты приёма в надежде быстрее почувствовать эффект.</li>
+            <li>Продолжительное использование обезболивающих или жаропонижающих без выяснения причины симптомов.</li>
+            <li>Использование лекарств, назначенных другому человеку, или препаратов с истёкшим сроком годности.</li>
+            <li>Отказ от медицинской помощи в пользу народных методов, интернет-советов или рекомендаций блогеров.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3><span class="icon">⚡</span> Чем это может быть опасно?</h3>
+          <p style="font-size:0.96rem; color:var(--muted);">
+            Неправильное применение лекарств может вызвать аллергические реакции, побочные эффекты,
+            лекарственные взаимодействия, повреждение отдельных органов, осложнения заболевания
+            и задержку необходимой диагностики. Ненужное использование антибиотиков дополнительно
+            способствует развитию устойчивости бактерий.
+          </p>
+          <div class="danger-note">
+            <strong>Когда нельзя откладывать помощь:</strong> при затруднённом дыхании, сильной или
+            внезапной боли в груди, потере сознания, судорогах, признаках инсульта, тяжёлой
+            аллергической реакции или резком ухудшении состояния требуется срочная медицинская помощь.
+            В экстренной ситуации звоните по местному номеру экстренных служб.
           </div>
         </div>
-        </div>
-        <hr width="640px" class="hr">
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3><span class="icon">✔</span> Как поступить безопаснее</h3>
+        <ol class="steps">
+          <li>Не ставьте диагноз только по списку симптомов из поисковой системы.</li>
+          <li>Не начинайте приём рецептурных препаратов без назначения.</li>
+          <li>Проверяйте действующее вещество, противопоказания и взаимодействия, а не только торговое название.</li>
+          <li>Не превышайте дозу и длительность применения, указанные врачом или инструкцией.</li>
+          <li>Если состояние ухудшается, появляются необычные симптомы или лечение не помогает, обратитесь за медицинской помощью.</li>
+        </ol>
+      </div>
     </section>
 
-    <section class="delivery">
-        <div class="delivery-text">
-        <h2 class="delivery-name">Способы доставки:</h2>
+    <!-- ================= 3. МИФ ИЛИ ПРАВДА ================= -->
+    <section id="survey">
+      <div class="section-title">
+        <span class="num">3</span>
+        <h2>Миф или правда?</h2>
+      </div>
+      <p class="lead">
+        В рамках проекта был проведён опрос, направленный на изучение осведомлённости людей
+        о достоверности медицинской информации.
+      </p>
 
-            <p class="del-p">Доставка и самовывоз заказов осуществляется после оплаты, если иное не согласовано в договоре</p>
-            <p class="punkt">1. Доставка транспортными компаниями в регионы России
-                По умолчанию СДЭК.
-                Другие ТК по предварительному согласованию с менеджером.
-                Укажите ваш город доставки, адрес доставки в вашем городе и контактное лицо получателя.</p>
-                <p class="punkt">2. Самовывоз со склада:
-                    606104, Нижегородская область, Павловский район, город Павлово, ул. Аллея Ильича, д.5а
-                    Получение заказов с понедельника по пятницу с 8.00 до 17:00</p>
-        </div>
-
-        <div class="card-company">
-            <img src="./img/card-prod.png" alt="" width="600px">
-        </div>
-        
+      <div class="survey-card">
+        <div class="stat">25</div>
+        <div class="stat-label">человек приняли участие в исследовании</div>
+        <p style="color:var(--muted); font-size:0.95rem; max-width:620px; margin:0 auto 20px;">
+          По результатам опроса были получены данные о том, как люди оценивают медицинские
+          утверждения и проверяют ли источники. Опрос остаётся открытым для всех посетителей сайта —
+          вы также можете принять в нём участие.
+        </p>
+        <a class="btn" href="https://forms.yandex.ru/u/6b081d39aeb35213ed71fcac" target="_blank" rel="noopener noreferrer">
+          Пройти опрос →
+        </a>
+      </div>
     </section>
-    <hr width="640px" class="hr">
-    <nav>
-        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3Ab3462f685e055ef4e2ca4bc0388fd22150daa35c0ef6bc41438ac2407aebd6d4&amp;source=constructor"
-         width="100%" height="550" frameborder="0"></iframe>
 
-    </nav>
+    <!-- ================= 4. ПРОВЕРЬ ИСТОЧНИК ================= -->
+    <section id="check-source">
+      <div class="section-title">
+        <span class="num">4</span>
+        <h2>Проверь источник</h2>
+      </div>
+      <p class="lead">
+        В интернете медицинские советы часто выглядят убедительно, но уверенный тон и большое
+        количество просмотров не делают информацию достоверной. Перед тем как доверять публикации
+        о здоровье, проверьте её по нескольким критериям.
+      </p>
 
-    <footer>
-        <div class="foot" id="foot">
-            <img src="./img/Group.png" alt="" class="logo-foot" width="200px" height="200px">
-            <div class="foot-menu">
-                <h4>Menu</h4>
-                <ul>
-                    <li><a href="#logo">Главная</a></li>
-                    <li><a href="#furniture">Каталог продукции</a></li>
-                    <li><a href="#skaz">О нас</a></li>
-                </ul>
-            </div>
-            <div class="foot-cont-adapt">
-            <div class="foot-contacs">
-        <p>Краснодарский край, г. Сочи, ул. Аллея Ильича, дом 5 А</p>
-            <p>Адрес электронной почты: infogbii@yandex.ru
-            </p>
-            <p>Телефон +7 920 050 05 10</p>
-            </div>
-            <div class="social">
-                <h4>Social</h4>
-                <div class="social-icons">
-            <a href="#"><img src="./img/phone.svg" alt="" width="50px"></a>
-            <a href="#"><img src="./img/mail.svg" alt="" width="50px"></a>
-            </div>
-            </div>
-            </div>
-            </div>
-    </footer>
+      <div class="check-grid">
+        <div class="check-item">
+          <span class="ci-num">1</span>
+          <div>
+            <h3>Кто автор?</h3>
+            <p>Указаны ли имя автора, образование и профессиональная квалификация? Есть ли у материала
+              медицинский редактор или организация, отвечающая за содержание?</p>
+          </div>
+        </div>
+        <div class="check-item">
+          <span class="ci-num">2</span>
+          <div>
+            <h3>На какие данные ссылаются?</h3>
+            <p>Есть ли ссылки на клинические рекомендации, научные обзоры, исследования или официальные
+              документы? Можно ли открыть первоисточник, а не только пересказ?</p>
+          </div>
+        </div>
+        <div class="check-item">
+          <span class="ci-num">3</span>
+          <div>
+            <h3>Насколько свежая информация?</h3>
+            <p>Проверьте дату публикации и обновления. Медицинские рекомендации могут меняться,
+              поэтому старый материал не всегда отражает современные данные.</p>
+          </div>
+        </div>
+        <div class="check-item">
+          <span class="ci-num">4</span>
+          <div>
+            <h3>Нет ли обещаний и давления?</h3>
+            <p>Насторожитесь, если публикация обещает гарантированное излечение, предлагает универсальное
+              средство от всех болезней, запугивает или призывает отказаться от назначенного лечения.</p>
+          </div>
+        </div>
+        <div class="check-item">
+          <span class="ci-num">5</span>
+          <div>
+            <h3>Подтверждается ли утверждение независимо?</h3>
+            <p>Сравните сведения с несколькими надёжными источниками. Если утверждение встречается только
+              в одном блоге или рекламном сообщении, этого недостаточно.</p>
+          </div>
+        </div>
+      </div>
 
-    <script src="script.js"></script>
-    <script src="burger.js"></script>
-</body>
-</html>
+      <div class="grid-2" style="margin-top:24px;">
+        <div class="card">
+          <h3><span class="icon">★</span> Каким источникам отдавать предпочтение?</h3>
+          <ul class="check">
+            <li>Официальным медицинским организациям и государственным учреждениям здравоохранения.</li>
+            <li>Действующим клиническим рекомендациям и официальным инструкциям к лекарственным препаратам.</li>
+            <li>Научным систематическим обзорам и публикациям в рецензируемых медицинских журналах.</li>
+            <li>Материалам, где указаны автор, дата обновления, использованные источники и ограничения выводов.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="icon">🔍</span> Простой алгоритм проверки</h3>
+          <p style="font-size:0.96rem; color:var(--muted);">
+            Не пересылайте медицинский совет сразу после прочтения. Найдите автора, откройте
+            первоисточник, проверьте дату, сравните информацию с официальными рекомендациями
+            и только после этого оценивайте её надёжность. При сомнениях обсудите вопрос
+            с врачом или фармацевтом.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. ПОЛЕЗНЫЕ СОВЕТЫ ================= -->
+    <section id="tips">
+      <div class="section-title">
+        <span class="num">5</span>
+        <h2>Полезные советы</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="icon">💊</span> Безопасное обращение с лекарствами</h3>
+          <ul class="check">
+            <li>Читайте инструкцию перед применением, даже если уже принимали этот препарат раньше.</li>
+            <li>Проверяйте название действующего вещества: разные торговые названия могут содержать одно и то же вещество.</li>
+            <li>Соблюдайте назначенную дозу, интервалы и длительность приёма. Не меняйте схему самостоятельно.</li>
+            <li>Сообщайте врачу или фармацевту об аллергиях, хронических заболеваниях, беременности и всех лекарствах и добавках, которые принимаете.</li>
+            <li>Не передавайте свои лекарства другим людям и не принимайте препараты, назначенные кому-то другому.</li>
+            <li>Не используйте препарат, если упаковка повреждена, внешний вид изменился или истёк срок годности.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3><span class="icon">🏠</span> Как хранить лекарства дома</h3>
+          <ul class="check">
+            <li>Ориентируйтесь на условия хранения, указанные именно в инструкции к конкретному препарату.</li>
+            <li>Храните лекарства в оригинальной упаковке вместе с инструкцией.</li>
+            <li>Защищайте препараты от влаги, прямого солнечного света и перегрева.</li>
