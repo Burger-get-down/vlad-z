@@ -452,6 +452,75 @@
     .source a:hover { text-decoration: underline; }
     .source p { font-size: 0.93rem; color: var(--muted); margin-top: 4px; }
 
+        /* ---------- Team ---------- */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .team-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #e3edf3;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .team-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 36px rgba(11, 110, 153, 0.16);
+    }
+
+    .team-photo {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--accent-soft), #d7eef3);
+    }
+
+    .team-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s;
+    }
+
+    .team-card:hover .team-photo img { transform: scale(1.05); }
+
+    .team-body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .team-body h3 {
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .team-role {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--accent-soft);
+      color: #0f4c46;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .team-body p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
     /* ---------- Footer / warning ---------- */
     .disclaimer {
       background: #1e2a32;
@@ -479,6 +548,162 @@
       .hero { padding-top: 36px; }
       .check-item { flex-direction: row; }
     }
+
+      :root {
+    --primary: #0b6e99;
+    --primary-dark: #084c6b;
+    --accent: #14b8a6;
+    --bg: #f4f8fb;
+    --card: #ffffff;
+    --text: #1e2a32;
+    --muted: #5b6b76;
+    --grid: #e3edf3;
+    --font: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 40px 20px;
+  }
+
+  .chart-card {
+    max-width: 1040px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(11, 110, 153, 0.10);
+    border: 1px solid var(--grid);
+    padding: 30px 28px 34px;
+  }
+
+  .chart-card h2 {
+    font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+  }
+
+  .chart-card .sub {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+  }
+
+  /* ---------- Область графика (только столбцы) ---------- */
+  .chart {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    height: 340px;
+    padding: 34px 0 0 0;
+    border-bottom: 2px solid var(--grid);
+  }
+
+  .chart::before,
+  .chart::after,
+  .chart .gridline {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed var(--grid);
+    pointer-events: none;
+  }
+  .chart::before { top: 25%; }
+  .chart::after  { top: 50%; }
+  .chart .gridline.g75 { top: 75%; }
+  .chart .gridline.g100 { top: 0; }
+
+  .bar-col {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+
+  .bar-value {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    white-space: nowrap;
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bar {
+    width: 100%;
+    max-width: 52px;
+    background: linear-gradient(180deg, var(--accent) 0%, var(--primary) 100%);
+    border-radius: 8px 8px 0 0;
+    transition: filter 0.2s, transform 0.2s;
+    position: relative;
+  }
+
+  .bar-col:hover .bar {
+    filter: brightness(1.12);
+    transform: translateY(-3px);
+  }
+
+  .bar.full {
+    background: linear-gradient(180deg, #34d399 0%, #0f9d76 100%);
+  }
+
+  /* ---------- Ряд подписей — отдельная строка, всё по линейке ---------- */
+  .labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .labels .bar-label {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 0.62rem;
+    line-height: 1.25;
+    color: var(--muted);
+    font-weight: 600;
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+     /* ---------- Легенда ---------- */
+  .legend {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .legend span { display: flex; align-items: center; gap: 8px; }
+  .legend .swatch {
+    width: 14px; height: 14px; border-radius: 4px; display: inline-block;
+  }
+  .legend .swatch.grad { background: linear-gradient(180deg, var(--accent), var(--primary)); }
+  .legend .swatch.full { background: linear-gradient(180deg, #34d399, #0f9d76); }
+
+  /* ---------- Адаптив ---------- */
+  @media (max-width: 640px) {
+    .chart { height: 280px; gap: 4px; }
+    .bar-value { font-size: 0.58rem; }
+    .labels { gap: 4px; }
+    .labels .bar-label { font-size: 0.5rem; }
+    .chart-card { padding: 22px 16px 26px; }
+  }
   </style>
 </head>
 <body>
@@ -491,12 +716,13 @@
       </div>
       <nav aria-label="Навигация по разделам">
         <ul>
-          <li><a href="#myths">1. Мифы</a></li>
-          <li><a href="#self-medication">2. Самолечение</a></li>
-          <li><a href="#survey">3. Опрос</a></li>
-          <li><a href="#check-source">4. Проверь источник</a></li>
-          <li><a href="#tips">5. Советы</a></li>
-          <li><a href="#sources">6. Источники</a></li>
+          <li><a href="#goals">1. Цели и задачи</a></li>
+          <li><a href="#myths">2. Мифы</a></li>
+          <li><a href="#self-medication">3. Самолечение</a></li>
+          <li><a href="#survey">4. Опрос</a></li>
+          <li><a href="#check-source">5. Проверь источник</a></li>
+          <li><a href="#tips">6. Советы</a></li>
+          <li><a href="#team">7. Команда проекта</a></li>
         </ul>
       </nav>
     </div>
@@ -518,11 +744,45 @@
   </div>
 
   <main>
+          <!-- ================= 1. ЦЕЛИ И ЗАДАЧИ ================= -->
+    <section id="goals">
+      <div class="section-title">
+        <span class="num">1</span>
+        <h2>Цели и задачи проекта</h2>
+      </div>
+      <p class="lead">
+        Сайт «Стоп-Миф» создан для того, чтобы помочь людям безопаснее относиться к здоровью
+        и лекарствам: проверять медицинскую информацию, не заниматься самолечением и вовремя
+        обращаться за профессиональной помощью.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="icon">🎯</span> Цель проекта</h3>
+          <p style="font-size:0.96rem; color:var(--muted);">
+            Повысить осведомлённость людей о безопасном обращении с лекарствами и о том,
+            как проверять медицинскую информацию, чтобы снизить риски самолечения
+            и распространения медицинских мифов.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3><span class="icon">✅</span> Задачи проекта</h3>
+          <ul class="check">
+            <li>Разобрать распространённые медицинские мифы и объяснить, почему они опасны.</li>
+            <li>Показать типичные ошибки самолечения и их возможные последствия.</li>
+            <li>Научить проверять источник медицинской информации по понятным критериям.</li>
+            <li>Дать практические советы по безопасному приёму и хранению лекарств.</li>
+            <li>Собрать список проверенных источников о здоровье и лекарствах.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <!-- ================= 1. МИФЫ ================= -->
     <section id="myths">
       <div class="section-title">
-        <span class="num">1</span>
+        <span class="num">2</span>
         <h2>Разоблачение мифов</h2>
       </div>
       <p class="lead">
@@ -624,7 +884,7 @@
     <!-- ================= 2. ОПАСНОЕ САМОЛЕЧЕНИЕ ================= -->
     <section id="self-medication">
       <div class="section-title">
-        <span class="num">2</span>
+        <span class="num">3</span>
         <h2>Опасное самолечение</h2>
       </div>
       <p class="lead">
@@ -678,7 +938,7 @@
     <!-- ================= 3. МИФ ИЛИ ПРАВДА ================= -->
     <section id="survey">
       <div class="section-title">
-        <span class="num">3</span>
+        <span class="num">4</span>
         <h2>Миф или правда?</h2>
       </div>
       <p class="lead">
@@ -699,6 +959,72 @@
         </a>
       </div>
     </section>
+     
+
+
+  <div class="chart-card">
+    <h2>Количество правильных ответов по итогам опроса 25 участников</h2>
+    <p class="sub">По вертикали — доля правильных ответов, под столбцом — число верных ответов и процент</p>
+
+    <div class="chart" id="chart">
+      <div class="gridline g75"></div>
+      <div class="gridline g100"></div>
+    </div>
+
+    <div class="labels" id="labels"></div>
+
+    <div class="legend">
+      <span><i class="swatch grad"></i> Часть ответов верна</span>
+      <span><i class="swatch full"></i> Все 25 ответов верны (100%)</span>
+    </div>
+  </div>
+
+<script>
+  const data = [
+    { label: '1. Антибиотики при простуде и гриппе',          correct: 22, total: 25 },
+    { label: '2. Витамин С и «иммуностимуляторы»',            correct: 25, total: 25 },
+    { label: '3. Грипп без высокой температуры',              correct: 20, total: 25 },
+    { label: '4. Ежедневный прием обезболивающих',            correct: 24, total: 25 },
+    { label: '5. Витамины и БАДы нужны всем',                 correct: 25, total: 25 },
+    { label: '6. Нет симптомов — не нужен врач',              correct: 25, total: 25 },
+    { label: '7. Аспирин детям при вирусной инфекции',        correct: 23, total: 25 },
+    { label: '8. Лекарство, которое помогло знакомому',       correct: 25, total: 25 },
+    { label: '9. Признак недостоверной информации',           correct: 25, total: 25 },
+    { label: '10. Что проверить перед советом из интернета',  correct: 24, total: 25 },
+    { label: '11. Надежные источники о здоровье',             correct: 24, total: 25 },
+    { label: '12. Что может сайт «Стоп-Миф»',                 correct: 24, total: 25 }
+  ];
+
+  const chart = document.getElementById('chart');
+  const labelsRow = document.getElementById('labels');
+
+  data.forEach(item => {
+    const pct = Math.round((item.correct / item.total) * 100);
+    const isFull = item.correct === item.total;
+
+    const col = document.createElement('div');
+    col.className = 'bar-col';
+    col.title = `${item.label}: ${item.correct}/${item.total} (${pct}%)`;
+
+    const bar = document.createElement('div');
+    bar.className = 'bar' + (isFull ? ' full' : '');
+    bar.style.height = pct + '%';
+
+    const value = document.createElement('div');
+    value.className = 'bar-value';
+    value.textContent = `${item.correct}/${item.total} · ${pct}%`;
+
+    col.appendChild(value);
+    col.appendChild(bar);
+    chart.appendChild(col);
+
+    // подпись — в отдельном ряду, все начинаются на одной линии
+    const label = document.createElement('div');
+    label.className = 'bar-label';
+    label.textContent = item.label;
+    labelsRow.appendChild(label);
+  });
+</script>
 
     <!-- ================= 4. ПРОВЕРЬ ИСТОЧНИК ================= -->
     <section id="check-source">
@@ -777,10 +1103,10 @@
       </div>
     </section>
 
-    <!-- ================= 5. ПОЛЕЗНЫЕ СОВЕТЫ ================= -->
+    <!-- ================= 6. ПОЛЕЗНЫЕ СОВЕТЫ ================= -->
     <section id="tips">
       <div class="section-title">
-        <span class="num">5</span>
+        <span class="num">6</span>
         <h2>Полезные советы</h2>
       </div>
 
@@ -803,3 +1129,84 @@
             <li>Ориентируйтесь на условия хранения, указанные именно в инструкции к конкретному препарату.</li>
             <li>Храните лекарства в оригинальной упаковке вместе с инструкцией.</li>
             <li>Защищайте препараты от влаги, прямого солнечного света и перегрева.</li>
+            </ul>
+      </section>
+      
+          <!-- ================= 7. КОМАНДА ПРОЕКТА ================= -->
+    <section id="team">
+      <div class="section-title">
+        <span class="num">7</span>
+        <h2>Команда проекта</h2>
+      </div>
+      <p class="lead">
+        Над сайтом «Стоп-Миф» работала команда из пяти человек.
+      </p>
+
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-photo">
+            <img src="img/img1.jpg" alt="Фото участника 1" loading="lazy">
+          </div>
+          <div class="team-body">
+            <h3>Имя Фамилия</h3>
+            <span class="team-role">Руководитель проекта</span>
+            <p>Краткое описание: чем занимался, какие задачи закрывал, что сделал для сайта.</p>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-photo">
+            <img src="img/img5.jpg" alt="Фото участника 2" loading="lazy">
+          </div>
+          <div class="team-body">
+            <h3>Екатерина Разживина</h3>
+            <span class="team-role">Контент и тексты</span>
+            <p>Краткое описание: чем занимался, какие задачи закрывал, что сделал для сайта.</p>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-photo">
+            <img src="img/img2.jpg" alt="Фото участника 3" loading="lazy">
+          </div>
+          <div class="team-body">
+            <h3>Имя Фамилия</h3>
+            <span class="team-role">Дизайн и вёрстка</span>
+            <p>Краткое описание: чем занимался, какие задачи закрывал, что сделал для сайта.</p>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-photo">
+            <img src="img/img4.jpg" alt="Фото участника 4" loading="lazy">
+          </div>
+          <div class="team-body">
+            <h3>Имя Фамилия</h3>
+            <span class="team-role">Проверка фактов и источников</span>
+            <p>Краткое описание: чем занимался, какие задачи закрывал, что сделал для сайта.</p>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-photo">
+            <img src="img/img6.jpg" alt="Фото участника 5" loading="lazy">
+          </div>
+          <div class="team-body">
+            <h3>Рахат Лукум</h3>
+            <span class="team-role">Опрос и аналитика</span>
+            <p>Краткое описание: чем занимался, какие задачи закрывал, что сделал для сайта.</p>
+          </div>
+        </div>
+
+        <!-- <div class="team-card">
+          <div class="team-photo">
+            <img src="images/team-6.jpg" alt="Фото участника 6" loading="lazy">
+          </div>
+          <div class="team-body">
+            <h3>Имя Фамилия</h3>
+            <span class="team-role">Продвижение и оформление</span>
+            <p>Краткое описание: чем занимался, какие задачи закрывал, что сделал для сайта.</p>
+          </div>
+        </div> -->
+      </div>
+    </section>
